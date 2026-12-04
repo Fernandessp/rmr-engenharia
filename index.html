@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RMR Engenharia | Construímos o que sustenta a cidade</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--lime:#c6f200;--black:#0a0a0a;--white:#fff;--gray:#1a1a1a}
+  body{font-family:Arial, sans-serif;background:var(--black);color:var(--white);overflow-x:hidden}
+  header{position:fixed;top:0;left:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:18px 24px;z-index:100;mix-blend-mode:difference}
+  .logo{font-weight:900;font-size:26px;letter-spacing:-1px;line-height:.8;text-align:center}
+  .logo span{color:var(--lime)}
+  .logo small{display:block;font-size:9px;letter-spacing:6px;font-weight:400;margin-top:2px}
+  .btn{background:var(--lime);color:#000;padding:11px 18px;border-radius:30px;font-size:12px;font-weight:900;text-decoration:none}
+
+  /* HERO */
+  .hero{height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 20%, #1c1c1c, #0a0a0a)}
+  .hero h1{font-size:24vw;line-height:.8;font-weight:900;letter-spacing:-8px;z-index:2;text-align:center}
+  .hero h1 span{color:var(--lime)}
+  .hero h1 small{display:block;font-size:4.5vw;letter-spacing:12px;font-weight:400;margin-top:10px;color:#fff}
+  .hero .sub{position:absolute;top:90px;right:24px;text-align:right;font-size:12px;line-height:1.5;max-width:230px;color:#ccc}
+  .hero .bottom{position:absolute;bottom:24px;left:24px;font-size:10px;letter-spacing:3px;color:#888}
+  .hero .scroll{position:absolute;bottom:24px;right:24px;font-size:10px;letter-spacing:2px;color:var(--lime)}
+
+  /* GUINDASTE */
+  .crane{position:absolute;top:0;left:0;width:100%;height:48%;z-index:1;pointer-events:none}
+  .crane-line{position:absolute;left:56%;top:0;width:3px;height:100%;background:var(--lime)}
+  .hook{position:absolute;left:56%;top:88%;transform:translateX(-50%);width:95px;height:95px;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-size:58px;font-weight:900;border:5px solid var(--lime);box-shadow:0 0 40px rgba(198,242,0,.4)}
+
+  /* SEÇÃO 2 */
+  .section2{background:#fff;color:#000;padding:80px 24px;position:relative;overflow:hidden}
+  .section2 h2{font-size:12vw;line-height:.9;text-transform:uppercase;font-weight:900}
+  .section2 h2 b{color:#000;background:var(--lime);padding:0 10px}
+  .truck{font-size:65px;margin:40px 0;white-space:nowrap;font-weight:900}
+  .truck span{background:#000;color:var(--lime);padding:5px 15px;font-size:18px;vertical-align:middle}
+
+  /* PRÉDIO */
+  .building-sec{padding:80px 24px;background:#0a0a0a;min-height:220vh}
+  .building-sec h2{font-size:8vw;line-height:1}
+  .building-sec h2 b{color:var(--lime)}
+  .counter{font-size:16vw;font-weight:900;text-align:right;color:#fff}
+  .counter span{color:var(--lime);font-size:18px}
+  .building-wrap{display:flex;justify-content:center;margin-top:40px}
+  .building{width:270px;display:flex;flex-direction:column-reverse;gap:6px}
+  .floor{height:46px;background:#222;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:2px;opacity:0;transform:translateY(30px);transition:.3s}
+  .floor.on{opacity:1;transform:translateY(0);background:#fff;color:#000}
+  .floor:nth-child(odd).on{background:var(--lime);color:#000}
+
+  /* SERVIÇOS */
+  .services{padding:70px 24px;background:#111;display:grid;gap:15px}
+  .card{background:#1a1a1a;padding:25px;border-radius:18px}
+  .card h3{color:var(--lime);font-size:20px;margin-bottom:8px}
+  .card p{color:#bbb;font-size:14px;line-height:1.5}
+
+  /* CTA */
+  .cta{background:var(--lime);color:#000;padding:90px 24px;text-align:center}
+  .cta h2{font-size:13vw;line-height:.9;font-weight:900}
+  .cta a{display:inline-block;margin-top:30px;background:#000;color:var(--lime);padding:18px 30px;border-radius:40px;text-decoration:none;font-weight:900}
+  @media(max-width:600px){.hero h1{font-size:28vw}.hero .sub{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">R<span>M</span>R<small>ENGENHARIA</small></div>
+  <a class="btn" href="#contato">PEDIR ORÇAMENTO</a>
+</header>
+
+<section class="hero">
+  <div class="crane"><div class="crane-line"></div><div class="hook" id="hook">M</div></div>
+  <h1>R<span>M</span>R<small>ENGENHARIA</small></h1>
+  <div class="sub">Levantamos, montamos e construímos as estruturas que sustentam São Paulo.</div>
+  <p class="bottom">GRUPO CONSTRUTOR — SP</p>
+  <p class="scroll">↓ ROLE PARA CONSTRUIR</p>
+</section>
+
+<section class="section2">
+  <h2>Levantamos,<br>montamos<br><b>e construímos</b></h2>
+  <div class="truck" id="truck">🚛 <span>RMR ENGENHARIA</span></div>
+  <p style="max-width:420px;line-height:1.6;font-size:16px">De um terreno vazio a uma torre de 15 andares. Estrutura, concreto e compromisso com prazo e qualidade.</p>
+  <h2 style="margin-top:60px">ESTRUTURAS<br>DE AÇO</h2>
+</section>
+
+<section class="building-sec">
+  <h2>De um solar vazio<br>a uma torre de <b>15 andares.</b></h2>
+  <div class="counter"><span id="days">0</span> <span>DIAS DE OBRA</span></div>
+  <div class="building-wrap"><div class="building" id="building"></div></div>
+  <p style="text-align:center;margin-top:30px;font-weight:900;color:var(--lime)">ROLE PARA CONSTRUIR ↑</p>
+</section>
+
+<section class="services">
+  <div class="card"><h3>01 — Estruturas Metálicas</h3><p>Fabricação e montagem de estruturas de aço com precisão e segurança.</p></div>
+  <div class="card"><h3>02 — Construção Civil</h3><p>Do alicerce à entrega das chaves, com equipe própria e prazo cumprido.</p></div>
+  <div class="card"><h3>03 — Reformas & Ampliações</h3><p>Transformamos seu espaço sem dor de cabeça e sem estourar o orçamento.</p></div>
+</section>
+
+<section class="cta" id="contato">
+  <h2>TEM ALGO<br>PESADO PRA<br>LEVANTAR?</h2>
+  <a href="https://wa.me/5500000000000">CHAMAR NO WHATSAPP →</a>
+  <p style="margin-top:20px;font-size:12px;font-weight:700">RMR ENGENHARIA • FEITO POR ALISSON NOBREGA</p>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.to("#hook", {y:-180, duration:2, yoyo:true, repeat:-1, ease:"power1.inOut"});
+  gsap.fromTo("#truck", {x:-600}, {x: window.innerWidth+200, scrollTrigger:{trigger:".section2", start:"top bottom", end:"bottom top", scrub:1}});
+  const b=document.getElementById('building');
+  for(let i=15;i>=1;i--){let d=document.createElement('div');d.className='floor';d.innerText='ANDAR '+String(i).padStart(2,'0');b.appendChild(d);}
+  let floors=document.querySelectorAll('.floor');
+  ScrollTrigger.create({trigger:".building-sec", start:"top 60%", end:"bottom 80%", scrub:1, onUpdate:self=>{
+    let q=Math.floor(self.progress*15);
+    floors.forEach((ff,idx)=>{if(idx<q) ff.classList.add('on'); else ff.classList.remove('on');});
+    document.getElementById('days').innerText=Math.floor(self.progress*630);
+  }});
+</script>
+</body>
+</html>
